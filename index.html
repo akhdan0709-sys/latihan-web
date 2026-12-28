@@ -44,7 +44,8 @@
         <button id="tombol-salin" class="btn-salin">Salin Email Saya</button>
 
         <div class="sosial-media">
-            <a href="https://www.instagram.com/ahmadrafiqi_07/" class="ikon-sosial">
+            <a href="https://www.instagram.com/ahmadrafiqi_07/" id="link-ig" target="_blank" rel="noopener noreferrer"
+                class="ikon-sosial">
                 <i data-feather="instagram"></i>
             </a>
 
@@ -98,6 +99,15 @@
                 tombolSalin.textContent = 'Salin Email Saya';
                 tombolSalin.style.borderStyle = 'dashed';
             },2000);
+        });
+
+        const linkIg = document.getElementById('link-ig');
+
+        linkIg.addEventListener('click', function (event) {
+            if (/android/i.test(navigator.userAgent)) {
+                event.preventDefault();
+                window.location.href = "intent://https://instagram.com";
+            }
         });
     </script>
 
