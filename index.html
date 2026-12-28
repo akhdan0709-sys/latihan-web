@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY PORTOFOLIO</title>
+    <link rel="stylesheet" href="portofolio.css">
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body>
+    <main class="kartu">
+        <button id="tombol-tema" class="btn-tema" aria-label="ganti-tema">🌙</button>
+        <header class="profil-atas">
+            <div class="avatar">AKH</div>
+            <h1 class="nama">Akhdan Ahmad</h1>
+            <p class="peran">frontend and backend </p>
+        </header>
+
+        <section class="grid-statistik">
+            <div class="kotak-stat">
+                <span class="angka">12+</span>
+                <span class="label">Proyek</span>
+            </div>
+            <div class="kotak-stat">
+                <span class="angka">1 Thn</span>
+                <span class="label">Belajar</span>
+            </div>
+            <div class="kotak-stat">
+                <span class="angka">100%</span>
+                <span class="label">Semangat</span>
+            </div>
+        </section>
+
+        <ul class="daftar-skill">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JAVA SCRIPT</li>
+            <li>CYBER SECURITY</li>
+        </ul>
+        <a href="#" class="tombol-kontak">Hubungi Saya</a>
+        <p id="pesan-kontak" class="pesan-tersembunyi"></p>
+        <button id="tombol-salin" class="btn-salin">Salin Email Saya</button>
+
+        <div class="sosial-media">
+            <a href="https://www.instagram.com/ahmadrafiqi_07/" class="ikon-sosial">
+                <i data-feather="instagram"></i>
+            </a>
+
+            <a href="https://github.com/akhdan0709-sys" class="ikon-sosial">
+                <i data-feather="github"></i>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        const tombol = document.querySelector('.tombol-kontak');
+        const kotakPesan = document.getElementById('pesan-kontak');
+
+        tombol.addEventListener('click', function (event) {
+            event.preventDefault();
+            if (kotakPesan.style.display == 'block'){
+                kotakPesan.style.display = 'none';
+                tombol.textContent = 'Hubungi Saya';
+                tombol.style.background = 'linear-gradient(90deg,#2563eb,#06b6d4)';
+            } else {
+                kotakPesan.textContent = 'Halo! Silahkan Click Ikon Instagram dan Github Yang Ada dibawah Ini';
+                kotakPesan.style.display = 'block';
+                tombol.textContent = 'Tutup Pesan';
+                tombol.style.background = '#10b981';
+            };
+        });
+
+        const tombolTema = document.getElementById('tombol-tema');
+        const kartu = document.querySelector('.kartu');
+
+        tombolTema.addEventListener('click', function(){
+            document.body.classList.toggle('mode-gelap');
+            kartu.classList.toggle('mode-gelap');
+
+            if (kartu.classList.contains('mode-gelap')){
+                tombolTema.textContent = '☀️';
+            } else {
+                tombolTema.textContent = '🌙';
+            }
+        });
+
+        const tombolSalin = document.getElementById('tombol-salin');
+        const emailSaya = 'akhdan0709@gmail.com';
+
+        tombolSalin.addEventListener('click', function(){
+            navigator.clipboard.writeText(emailSaya);
+            tombolSalin.textContent = '✅ Email Tersalin !'
+            tombolSalin.style.borderStyle = 'solid';
+
+            setTimeout(function(){
+                tombolSalin.textContent = 'Salin Email Saya';
+                tombolSalin.style.borderStyle = 'dashed';
+            },2000);
+        });
+    </script>
+
+
+    <script>
+        feather.replace();
+    </script>
+</body>
+
+</html>
